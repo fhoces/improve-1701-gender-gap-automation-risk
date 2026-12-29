@@ -1,0 +1,13 @@
+choice	option used	place in the paper	other options run as diagnostics
+C1 link between classifications	2-digit ISCO-08 -> 4-digit ISCO-08 -> SOC 2010 (BLS crosswalk) -> Frey and Osborne; one duplicate per distinct SOC	p. 13-14	D4 one line per ISCO4 x SOC pair
+C2 model	Table A5 regressors for every country, US included; country fixed effects	p. 14, Table A5 (p. 31)	none
+C3 income deciles	EARNMTHALLDCL	Table A5	D5 EARNHRDCL
+C4 valid skips of task items	"never" (0)	Table A5 keeps computer use	none
+C5 sample	employed, 2-digit ISCO 11-96, complete cases; 25 countries whose public file has 2-digit ISCO	Table A1 (p. 26), Table A5 N	none
+C6 GLM	fractional binomial, logit link, 0-1 scale	p. 14	D1 probit
+C7 EM weights	normal density of (predicted probability - FO probability), 0-1 scale	p. 14	D6 percent scale (no convergence); D7 linear index with probit and survey weights (added after the result)
+C8 survey weights	none in estimation; SPFWT0 for US shares	not stated	D2 plain shares; D3 SPFWT0 in estimation
+C9 stopping rule	largest change of an EM weight below 1e-8; at most 500 rounds	p. 14 ("once weights converge")	none
+C10 high risk	probability >= 0.70	Table A6 note	printed, not open
+C2a education	low: B_Q01A 1-4 (ISCED 3C short counted low, as in the OECD grouping EDCAT7); medium 5-11; high 12-14 and 16 (5A or 6 without distinction); 15 (foreign) missing	Table A5 (p. 31)	none (code 16 was missing before the second check: 13.30 and 22.40)
+C5a self-employed	out: not asked firm size, managing staff, experience required (valid skip), so not complete cases	Table A5 N	none

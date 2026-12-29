@@ -1,0 +1,2 @@
+pooled: employed with 2-digit ISCO 92718, estimation sample 69145, EM rounds 7
+US women at high risk 13.30 percent, men 22.40, ratio 0.594; mean probability women 0.485, men 0.521; US n 2783, pooled n 69145

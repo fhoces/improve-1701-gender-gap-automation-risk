@@ -1,0 +1,20 @@
+MAIN share_female: ours 13.25, paper 9.46 (census 9.5): FAILED
+MAIN share_male: ours 21.90, paper 9.2 (census 9.2): FAILED
+MAIN overall: MISS
+side mean_female: ours 0.486, paper 0.39: FAILED
+side mean_male: ours 0.521, paper 0.39: FAILED
+side ratio: ours 0.605, paper 1.03: FAILED
+side pooled N: ours 70683, Table A5 65876 (diagnostic; our country set differs)
+input check US employed: ours 3560, Table A1 3560: PASSED
+T1_shuffled_probabilities: women 0.00, men 0.00, mean 0.539/0.553, EM rounds 9; must fail: FAILED as it should
+T2_wrong_merge_key: women 8.65, men 15.66, mean 0.477/0.507, EM rounds 8; must fail: FAILED as it should
+T3_wrong_aggregation: women 9.68, men 16.08, mean 0.486/0.521, EM rounds 7; must fail: FAILED as it should
+D1_probit: women 12.79, men 20.87, mean 0.485/0.520, EM rounds 7; diagnostic
+D2_unweighted_shares: women 12.38, men 20.56, mean 0.473/0.512, EM rounds 7; diagnostic
+D3_spfwt0_in_estimation: women 10.48, men 19.84, mean 0.480/0.523, EM rounds 7; diagnostic
+D4_isco4_soc_pairs: women 10.76, men 15.53, mean 0.472/0.500, EM rounds 7; diagnostic
+D5_earnhrdcl: women 14.37, men 20.87, mean 0.487/0.519, EM rounds 7; diagnostic
+D6_em_percent_scale: women 18.28, men 25.69, mean 0.473/0.515, EM rounds 305; diagnostic
+D7_after_result_probit_index_spfwt0: women 8.04, men 15.97, mean 0.442/0.488, EM rounds 12; diagnostic
+clean copy in mktemp -d: result.json identical to out/result.json: PASSED (second check, after the fix)
+planted error in a copy (unemployed kept): input check US employed 3948 against 3560: FAILED as it should (second check)

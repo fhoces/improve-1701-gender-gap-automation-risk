@@ -1,0 +1,84 @@
+FROZEN BEFORE ANY RESULT WAS COMPUTED. Tue Dec 29 00:00:58 PST 2026
+Study 1701: Brussevich, Dabla-Norris and Khalid, "Is Technology Widening the Gender Gap? Automation and the Future of Female
+Employment", IMF Working Paper 19/91 (May 2019).
+
+MAIN NUMBER
+ Table A6 (p. 32), row United States, columns "Share of workers at high risk of automation (probability >= 0.7)":
+ female 9.46, male 9.20 (percent). The census names them as 9.5 and 9.2.
+ Ours: the share of US women and of US men whose predicted probability of automation is at least 0.70.
+
+MATCH RULE (the brief's words)
+ Within 4 percent in levels and the same direction; AND, since each number has one or two digits, it must round to the printed
+ digits (9.5 for women, 9.2 for men, one decimal as the census prints them). Both conditions hold together, for each of the two.
+ The main output matches only when both the female and the male share match.
+ Side numbers (reported; a miss of a side number keeps the level): Table A6 US mean probability, female 0.39 and male 0.39
+ (rounds to two decimals); US ratio of shares 1.03 (rounds); pooled N of Table A5, 65,876 (diagnostic only, our country set
+ differs, see below).
+
+INPUTS (inputs/SOURCES.tsv)
+ 1. OECD PIAAC public-use files, CSV, https://webfs.oecd.org/piaac/cy1-puf-data/CSV/prg<cty>p1.csv (round 1 files copied from the
+    census project's work on study 575, same addresses; round 2 files chl grc isr ltu nzl sgp svn tur downloaded today).
+    US: prgusap1_2012.csv (the 2012 US sample of round 1, as the paper's Table A1 count of 3,560 employed shows).
+    Seen before this note (input inspection, no result): the number of employed (C_D05 = 1) in every file equals Table A1
+    exactly (Netherlands 3,943 against 3,942), so these are the authors' files. Cyprus has no file at that address (404).
+    Austria, Canada, Estonia and Finland carry no 2-digit ISCO in the public files (code 9999).
+ 2. Frey and Osborne probabilities for 702 SOC 2010 occupations: the appendix table of Frey and Osborne (2013), "The Future of
+    Employment", Oxford Martin School, read from their PDF (the paper cites the 2017 article, whose appendix prints the same
+    table). Copy from the census project's work on study 394.
+ 3. BLS crosswalk ISCO-08 to 2010 SOC (bls.gov/soc/isco_soc_crosswalk.xls, December 2010). bls.gov refuses scripts; the copy is the
+    one in the public replication package of Tolan and others, "Measuring the occupational impact of AI", as filed for study 394.
+
+CHOICES THE PAPER LEAVES OPEN (switch name in code/settings.py; place in the paper)
+ C1 link between classifications (p. 13-14, "can be mapped to multiple
+    occupations"): ISCO2C (2-digit ISCO-08) -> every 4-digit ISCO-08 code of that 2-digit group in the BLS crosswalk -> its SOC 2010
+    codes -> Frey and Osborne probability. One duplicate line per distinct SOC code with a probability (the paper speaks of
+    multiple occupations, not of pairs). SOC codes not among the 702 are dropped; a worker whose group has none is dropped.
+ C2 model (p. 14 eq. 3; Table A5): the Table A5 specification for every country, the US included, because it is the only one of
+    the four models whose regressors are printed. Regressors, coded as in Arntz, Gregory and Zierahn (2016, par. 57-58), whose
+    method the paper applies: female; age groups AGEG5LFS (base 16-19); education medium and high from B_Q01A (ISCED 3,4,5B;
+    5A,6); numeracy and literacy as the mean of 10 plausible values; sector D_Q03 > 1; firm size D_Q06A (11-1000, >1000);
+    managing staff D_Q08A; experience requirement D_Q12C >= 5 (at least one year); income deciles 2 to 10; computer use at work
+    G_Q04; cooperating F_Q01B as answered (1-5); the 25 task items of Table A5 as shares of work time (the 39 frequency items of
+    F_Q02-F_Q06 and G_Q01-G_Q05 recoded 0, 1/30, 1/7, 4/7, 1 and divided by the worker's sum, AGZ par. 58); not challenged
+    F_Q07A; more training F_Q07B; country fixed effects (base: the first country in alphabetical order of file name); constant.
+    Binary codings (0/1 or 1/0) do not change predictions.
+ C3 income decile variable (Table A5 "Income decile 2..10"): EARNMTHALLDCL (monthly earnings including bonuses, employees and
+    self-employed, deciles within country), the only decile variable that covers the self-employed.
+ C4 computer items for workers who do not use a computer (G_Q04 = 2 skips G_Q05): the valid skip is "never" (0), since Table A5
+    keeps computer use as a regressor, so non-users stay in. Other valid skips of task items also 0; don't know, refused, not
+    stated: missing.
+ C5 sample (Table A1, p. 26; Table A5 N): employed (C_D05 = 1), ISCO2C 11 to 96 (armed forces and unknown out), complete cases on
+    the Table A5 regressors. Estimation pools every country whose public file has 2-digit ISCO: bel chl cze deu dnk esp fra gbr grc
+    irl isr ita jpn kor ltu nld nor nzl pol sgp svk svn swe tur usa (25). Out: aut can est fin (no 2-digit ISCO), cyp (no file),
+    rus (the paper excludes it).
+ C6 GLM (p. 14, "weighted Generalized Linear Model", probability "restricted to the interval 0 to 100 percent"): fractional
+    response GLM, binomial family, logit link (the canonical link of that family), probabilities on the 0 to 1 scale.
+ C7 EM weights (p. 14, Ibrahim 1990): w_ij = phi(p_hat_i - p_ij) / sum_j phi(p_hat_i - p_ij), phi the standard normal density,
+    p_hat the predicted probability (the paper's words), on the 0 to 1 scale; equal weights 1/J to start.
+ C8 survey weights: none in the estimation (the paper names only the EM weights). Shares and means of Table A6: weighted with the
+    final weight SPFWT0 within the US (a population statement about US workers).
+ C9 stopping rule (p. 14, "Once weights converge"): stop when the largest absolute change of any EM weight between two rounds is
+    below 1e-8; at most 500 rounds; each GLM fit by Newton steps until the largest step is below 1e-10.
+ C10 high risk: predicted probability >= 0.70 (Table A6 note; printed, not open).
+
+TESTS THAT MUST FAIL (the main rule must not pass for both women and men)
+ T1 Frey and Osborne probabilities shuffled across SOC codes (seed 1701).
+ T2 planted wrong merge key: the 2-digit group taken as ISCO1C x 10 + its first sub-group (one-digit link).
+ T3 planted wrong aggregation: shares over all US employed, workers without a prediction counted as not at high risk.
+ A test that passes is reported as such and weakens the check.
+
+DIAGNOSTICS (reported only after the result, never chosen afterwards)
+ D1 probit link; D2 unweighted shares; D3 SPFWT0 in the estimation; D4 one line per 4-digit ISCO x SOC pair; D5 EARNHRDCL;
+ D6 the EM density on the percent scale.
+
+WHAT I HAD SEEN OF THE RESULT: nothing. The census project's work on studies 394 and 575 (same method of Arntz, Gregory and
+ Zierahn on the US file, other regressors and a US-only model) gave a US share near 9 percent for all workers; it gives nothing by
+ gender and not with this specification.
+
+ADDED AFTER THE RESULT (Tue Dec 29 00:06:19 PST 2026): the frozen run missed (women 13.30, men 22.40). One diagnostic added, marked as such and never a
+ candidate for the level: D7 = the form the census project's earlier work found closest to Arntz, Gregory and Zierahn's printed
+ coefficients (probit link, the linear index in the EM density, SPFWT0 in the estimation). Also reported: the US mean of the
+ equal-weight Frey and Osborne target, to locate the gap. Nothing in the frozen choices changed. D6 stops without convergence
+ (500 rounds); the check script now reports such a stop instead of ending.
+
+PUBLIC COPY: one quotation of the paper in C1 is shortened here; nothing else differs from the note in the working folder.
