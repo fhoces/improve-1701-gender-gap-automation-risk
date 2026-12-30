@@ -62,3 +62,7 @@ Python 3 with numpy, pandas, scipy, openpyxl and PyMuPDF. Put the inputs in one 
 
 ## 9. Files
 `improved/code/` (settings, model, run), `improved/test/` (checks against the printed numbers, tests that must fail, diagnostics), `improved/out/` (result, coefficients, checks, choices), `improved/log/frozen.txt` (the choices written before the first run, with the clock), `improved/inputs/SOURCES.tsv` (each input with its address and checksum; the inputs themselves are not included).
+
+## Note of 29 December 2026: the 10 percent match rule
+
+On 29 December 2026 the project lead changed the census project's match rule: a re-run number matches when it is within 10 percent of the printed number and in the same direction. The condition that it also round to the printed digits was dropped, and a printed bound is compared as the printed number. The rules for a match stated in this file are those in force when it was written (within 4 percent, and in some cases rounding to the printed digits). Under the new rule the level of this study, 4 of 6, does not change.
