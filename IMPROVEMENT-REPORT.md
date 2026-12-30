@@ -5,8 +5,8 @@
 | Study | Is Technology Widening the Gender Gap? Automation and the Future of Female Employment |
 | Authors | Mariya Brussevich, Era Dabla-Norris and Salma Khalid, 2019 |
 | Version used | IMF Working Paper 19/91, May 2019, https://www.imf.org/en/publications/wp/issues/2019/05/06/is-technology-widening-the-gender-gap-automation-and-the-future-of-female-employment-46684 |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 5 of 7: the chain runs from public files and the main number misses; mark "our code, from public files; main number missed" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 4 of 6: the chain runs from public files and the main number misses; mark "our code, from public files; main number missed" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 6.10 dollars at API list prices: 2.59 for the searches, the code and its checks and 3.51 for the second check and this repository |
